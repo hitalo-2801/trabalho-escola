@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Home de Treino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>body { font-family: 'Inter', sans-serif; }</style>
+</head>
+<body class="bg-black text-white p-4">
+
+    <div class="max-w-4xl mx-auto py-10">
+        <header class="mb-10 text-center border-b border-zinc-800 pb-8">
+            <h1 class="text-4xl font-black italic uppercase">Seu Plano <span class="text-orange-500">Mestre</span></h1>
+            <p id="subtitulo" class="text-gray-400 mt-2 italic uppercase tracking-widest text-sm text-orange-500 font-bold"></p>
+        </header>
+
+        <div class="grid md:grid-cols-2 gap-8">
+            <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="bg-orange-500 text-black p-2 rounded-lg font-bold">01</span>
+                    <h3 class="text-xl font-bold uppercase">Planilha de Corrida</h3>
+                </div>
+                <ul id="treino-corrida" class="space-y-3 text-gray-300"></ul>
+            </div>
+
+            <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800">
+                <div class="flex items-center gap-4 mb-4">
+                    <span class="bg-orange-500 text-black p-2 rounded-lg font-bold">02</span>
+                    <h3 class="text-xl font-bold uppercase text-orange-500">Treino de Força</h3>
+                </div>
+                <p id="local-info" class="text-xs text-zinc-500 mb-4 font-bold uppercase italic"></p>
+                <ul id="treino-forca" class="space-y-3 text-gray-300"></ul>
+            </div>
+        </div>
+
+        <div class="mt-10 bg-orange-500 p-8 rounded-3xl text-black text-center shadow-2xl">
+            <p class="font-black uppercase italic text-3xl">Meta: <span id="frequencia"></span> DIAS POR SEMANA</p>
+            <p class="font-bold mt-2">Plano ajustado para seu objetivo de <span id="objetivo-txt"></span>.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const dados = JSON.parse(localStorage.getItem('dadosTreino'));
+            if (!dados) { window.location.href = 'corre.html'; return; }
+
+            // 1. Infos Básicas
+            document.getElementById('subtitulo').innerText = `Nível: ${dados.nivel} | Peso: ${dados.peso}`;
+            document.getElementById('frequencia').innerText = dados.dias;
+            document.getElementById('local-info').innerText = `Local escolhido: ${dados.local}`;
+            document.getElementById('objetivo-txt').innerText = dados.objetivo;
+
+            // 2. Lógica de Corrida
+            const listaCorrida = document.getElementById('treino-corrida');
+            if(dados.nivel === 'sedentario') {
+                listaCorrida.innerHTML = `
+                    <li class="border-b border-zinc-800 pb-2"><strong>Aquecimento:</strong> 5 min caminhada leve</li>
+                    <li class="border-b border-zinc-800 pb-2"><strong>Principal:</strong> 2 min caminhada rápida + 1 min trote (Repetir 8x)</li>
+                    <li><strong>Volta à calma:</strong> 5 min caminhada lenta</li>
+                `;
+            } else {
+                listaCorrida.innerHTML = `
+                    <li class="border-b border-zinc-800 pb-2"><strong>Aquecimento:</strong> 10 min trote leve</li>
+                    <li class="border-b border-zinc-800 pb-2"><strong>Principal:</strong> 6 tiros de 500m em alta velocidade</li>
+                    <li><strong>Descanso:</strong> 90 segundos entre cada tiro</li>
+                `;
+            }
+
+            // 3. Lógica de Força
+            const listaForca = document.getElementById('treino-forca');
+            if(dados.local === 'casa') {
+                listaForca.innerHTML = `
+                    <li class="border-b border-zinc-800 pb-2">Agachamento Sumô (3x20)</li>
+                    <li class="border-b border-zinc-800 pb-2">Flexão de braço no chão (3x12)</li>
+                    <li class="border-b border-zinc-800 pb-2">Afundo alternado (3x10 cada perna)</li>
+                    <li>Prancha Abdominal (3x 45s)</li>
+                `;
+            } else {
+                listaForca.innerHTML = `
+                    <li class="border-b border-zinc-800 pb-2">Leg Press 45º (4x12)</li>
+                    <li class="border-b border-zinc-800 pb-2">Supino com Halteres (3x12)</li>
+                    <li class="border-b border-zinc-800 pb-2">Puxada alta na polia (3x12)</li>
+                    <li>Extensora + Flexora (3x15 cada)</li>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personalize seu Treino</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .bg-form {
+            background: linear-gradient(rgba(0,0,0,0.9), rgba(0,0,0,0.9)), 
+                        url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=1920');
+            background-size: cover;
+            background-position: center;
+        }
+        input, select {
+            background: #18181b !important;
+            border: 1px solid #3f3f46 !important;
+            color: white !important;
+        }
+    </style>
+</head>
+<body class="bg-black text-white antialiased bg-form min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-xl w-full bg-zinc-900/80 backdrop-blur-md p-8 rounded-3xl border border-orange-500/30 shadow-2xl">
+        <div class="text-center mb-8">
+            <span class="text-orange-500 font-bold tracking-widest uppercase text-sm">Passo Final</span>
+            <h2 class="text-3xl font-black uppercase italic">Personalize seu <span class="text-orange-500">Plano</span></h2>
+        </div>
+
+        <form id="workoutForm" class="space-y-5">
+            <div>
+                <label class="block text-sm font-bold uppercase mb-2 text-orange-500">Faixa de Peso (kg)</label>
+                <select id="peso" required class="w-full p-3 rounded-lg outline-none">
+                    <option value="leve">Abaixo de 70kg</option>
+                    <option value="medio">70kg a 90kg</option>
+                    <option value="pesado">Acima de 90kg</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold uppercase mb-2 text-orange-500">Nível Atual</label>
+                <div class="grid grid-cols-2 gap-3">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="nivel" value="sedentario" class="hidden peer" checked>
+                        <div class="p-3 border border-zinc-700 rounded-lg text-center peer-checked:bg-orange-500 peer-checked:text-black transition-all">Iniciante</div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="nivel" value="intermediario" class="hidden peer">
+                        <div class="p-3 border border-zinc-700 rounded-lg text-center peer-checked:bg-orange-500 peer-checked:text-black transition-all">Já pratico</div>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold uppercase mb-2 text-orange-500">Objetivo Principal</label>
+                <select id="objetivo" required class="w-full p-3 rounded-lg outline-none">
+                    <option value="secar">Secar Gordura</option>
+                    <option value="definir">Definição Muscular</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold uppercase mb-2 text-orange-500">Onde você treina força?</label>
+                <select id="local" required class="w-full p-3 rounded-lg outline-none">
+                    <option value="casa">Em Casa</option>
+                    <option value="academia">Academia</option>
+                </select>
+            </div>
+
+            <div>
+                <label class="block text-sm font-bold uppercase mb-2 text-orange-500">Quantos dias por semana?</label>
+                <input type="number" id="dias" min="1" max="7" value="3" required class="w-full p-3 rounded-lg outline-none">
+            </div>
+
+            <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-black font-black py-4 rounded-full text-xl uppercase transition-transform active:scale-95 mt-4">
+                Gerar meu Plano →
+            </button>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('workoutForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const dadosUsuario = {
+                peso: document.getElementById('peso').value,
+                nivel: document.querySelector('input[name="nivel"]:checked').value,
+                objetivo: document.getElementById('objetivo').value,
+                local: document.getElementById('local').value,
+                dias: document.getElementById('dias').value
+            };
+
+            localStorage.setItem('dadosTreino', JSON.stringify(dadosUsuario));
+            
+            // REDIRECIONAMENTO CORRIGIDO PARA HOME.HTML
+            window.location.href = 'home.html'; 
+        });
+    </script>
+</body>
+</html>
